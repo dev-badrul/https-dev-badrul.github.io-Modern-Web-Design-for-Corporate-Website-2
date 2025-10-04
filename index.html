@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pfenning Logistics - Part of Your Process</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#22398e',
+                        secondary: '#4f46e5'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-bg {
+            background-image: url('https://readdy.ai/api/search-image?query=Modern%20logistics%20warehouse%20with%20trucks%20loading%20cargo%20containers%20at%20sunset%2C%20professional%20industrial%20facility%20with%20clean%20architecture%2C%20workers%20in%20safety%20gear%20coordinating%20operations%2C%20dynamic%20movement%20and%20efficiency%2C%20corporate%20photography%20style%20with%20blue%20accent%20lighting%2C%20wide%20angle%20perspective%20showing%20scale%20and%20organization&width=1920&height=1080&seq=hero1&orientation=landscape');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .cube-decoration {
+            position: relative;
+        }
+        
+        .cube-decoration::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #22398e, #4f46e5);
+            transform: rotate(45deg);
+            top: -10px;
+            left: -10px;
+            border-radius: 4px;
+        }
+        
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .counter {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #22398e;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header -->
+    <header class="fixed top-0 w-full bg-white shadow-lg z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-['Pacifico'] text-2xl text-primary">Pfenning Logistics</div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="#services" class="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Services</a>
+                        <a href="#industries" class="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Industries</a>
+                        <a href="#about" class="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">About</a>
+                        <a href="#news" class="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">News</a>
+                        <a href="#contact" class="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="w-8 h-8 flex items-center justify-center">
+                        <i class="ri-menu-line text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed inset-y-0 left-0 w-64 bg-white shadow-xl md:hidden">
+            <div class="flex items-center justify-between p-4 border-b">
+                <div class="font-['Pacifico'] text-xl text-primary">Pfenning Logistics</div>
+                <button id="mobile-menu-close" class="w-6 h-6 flex items-center justify-center">
+                    <i class="ri-close-line text-xl"></i>
+                </button>
+            </div>
+            <nav class="p-4">
+                <a href="#home" class="block py-2 text-gray-900 hover:text-primary">Home</a>
+                <a href="#services" class="block py-2 text-gray-900 hover:text-primary">Services</a>
+                <a href="#industries" class="block py-2 text-gray-900 hover:text-primary">Industries</a>
+                <a href="#about" class="block py-2 text-gray-900 hover:text-primary">About</a>
+                <a href="#news" class="block py-2 text-gray-900 hover:text-primary">News</a>
+                <a href="#contact" class="block py-2 text-gray-900 hover:text-primary">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg relative min-h-screen flex items-center">
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 floating-animation">
+                    Modern Logistics Solutions
+                </h1>
+                <p class="text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto">
+                    Part of Your Process - Delivering excellence through innovative logistics, mobility, and manufacturing solutions
+                </p>
+                <button class="bg-primary hover:bg-secondary text-white px-8 py-4 !rounded-button text-lg font-semibold transition-colors whitespace-nowrap">
+                    Discover Our Services
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 cube-decoration">Our Core Services</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Comprehensive solutions tailored to meet your business needs across multiple industries</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow fade-in">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Professional%20logistics%20operations%20with%20modern%20trucks%20and%20cargo%20containers%2C%20efficient%20supply%20chain%20management%2C%20workers%20coordinating%20shipments%2C%20clean%20industrial%20environment%20with%20blue%20corporate%20branding%2C%20high-tech%20logistics%20facility&width=400&height=300&seq=service1&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Logistics</h3>
+                        <p class="text-gray-600 mb-4">End-to-end supply chain solutions with real-time tracking and optimization</p>
+                        <button class="text-primary hover:text-secondary font-medium whitespace-nowrap">Learn More →</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow fade-in">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Modern%20fleet%20of%20delivery%20vehicles%20and%20transportation%20solutions%2C%20professional%20drivers%20and%20mobility%20services%2C%20urban%20logistics%20with%20electric%20and%20hybrid%20vehicles%2C%20sustainable%20transportation%20technology%2C%20corporate%20blue%20color%20scheme&width=400&height=300&seq=service2&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Mobility</h3>
+                        <p class="text-gray-600 mb-4">Flexible transportation solutions for people and goods across all sectors</p>
+                        <button class="text-primary hover:text-secondary font-medium whitespace-nowrap">Learn More →</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow fade-in">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Advanced%20manufacturing%20facility%20with%20automated%20production%20lines%2C%20quality%20control%20processes%2C%20skilled%20technicians%20operating%20modern%20machinery%2C%20clean%20industrial%20environment%2C%20precision%20manufacturing%20with%20blue%20corporate%20elements&width=400&height=300&seq=service3&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Manufacturing</h3>
+                        <p class="text-gray-600 mb-4">Precision manufacturing services with quality assurance and lean processes</p>
+                        <button class="text-primary hover:text-secondary font-medium whitespace-nowrap">Learn More →</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow fade-in">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Professional%20workforce%20and%20personnel%20leasing%20services%2C%20diverse%20team%20of%20skilled%20workers%2C%20training%20and%20development%20programs%2C%20modern%20office%20and%20industrial%20settings%2C%20corporate%20human%20resources%20with%20blue%20branding%20elements&width=400&height=300&seq=service4&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Personnel Leasing</h3>
+                        <p class="text-gray-600 mb-4">Skilled workforce solutions with comprehensive training and support</p>
+                        <button class="text-primary hover:text-secondary font-medium whitespace-nowrap">Learn More →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USPs Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose Pfenning Logistics</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Our commitment to excellence drives everything we do</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="text-center fade-in">
+                    <div class="h-64 bg-cover bg-center rounded-lg mb-6" style="background-image: url('https://readdy.ai/api/search-image?query=Reliable%20logistics%20operations%20with%20on-time%20delivery%20trucks%2C%20professional%20drivers%20checking%20schedules%2C%20modern%20fleet%20maintenance%2C%20quality%20assurance%20processes%2C%20corporate%20reliability%20with%20blue%20branding%2C%20trust%20and%20dependability%20theme&width=400&height=300&seq=usp1&orientation=landscape')"></div>
+                    <div class="counter mb-2" data-target="99">0</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">% Reliability</h3>
+                    <p class="text-gray-600">Consistent on-time delivery and service excellence you can count on</p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="h-64 bg-cover bg-center rounded-lg mb-6" style="background-image: url('https://readdy.ai/api/search-image?query=Innovation%20in%20logistics%20technology%2C%20digital%20tracking%20systems%2C%20automated%20warehouse%20operations%2C%20AI%20and%20IoT%20solutions%2C%20modern%20tech%20interfaces%2C%20futuristic%20logistics%20with%20blue%20corporate%20colors%2C%20cutting-edge%20innovation&width=400&height=300&seq=usp2&orientation=landscape')"></div>
+                    <div class="counter mb-2" data-target="25">0</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">+ Years Innovation</h3>
+                    <p class="text-gray-600">Pioneering solutions that drive industry transformation and efficiency</p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="h-64 bg-cover bg-center rounded-lg mb-6" style="background-image: url('https://readdy.ai/api/search-image?query=Efficient%20logistics%20operations%20with%20streamlined%20processes%2C%20optimized%20warehouse%20workflows%2C%20fast%20cargo%20handling%2C%20time-saving%20automation%2C%20productivity%20metrics%2C%20efficiency%20improvements%20with%20blue%20corporate%20theme&width=400&height=300&seq=usp3&orientation=landscape')"></div>
+                    <div class="counter mb-2" data-target="40">0</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">% Efficiency Gain</h3>
+                    <p class="text-gray-600">Optimized processes that reduce costs and improve performance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Certificates Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Trusted by Industry Leaders</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Certified excellence and strategic partnerships</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center">
+                <div class="text-center fade-in">
+                    <div class="w-16 h-16 mx-auto mb-2 flex items-center justify-center bg-white rounded-lg shadow">
+                        <i class="ri-award-fill text-2xl text-primary"></i>
+                    </div>
+                    <p class="text-sm font-medium text-gray-700">ISO 9001</p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="w-16 h-16 mx-auto mb-2 flex items-center justify-center bg-white rounded-lg shadow">
+                        <i class="ri-shield-check-fill text-2xl text-primary"></i>
+                    </div>
+                    <p class="text-sm font-medium text-gray-700">GDPR Compliant</p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="w-16 h-16 mx-auto mb-2 flex items-center justify-center bg-white rounded-lg shadow">
+                        <i class="ri-truck-fill text-2xl text-primary"></i>
+                    </div>
+                    <p class="text-sm font-medium text-gray-700">Transport License</p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="w-16 h-16 mx-auto mb-2 flex items-center justify-center bg-white rounded-lg shadow">
+                        <i class="ri-leaf-fill text-2xl text-primary"></i>
+                    </div>
+                    <p class="text-sm font-medium text-gray-700">Green Certified</p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="w-16 h-16 mx-auto mb-2 flex items-center justify-center bg-white rounded-lg shadow">
+                        <i class="ri-global-fill text-2xl text-primary"></i>
+                    </div>
+                    <p class="text-sm font-medium text-gray-700">Global Partner</p>
+                </div>
+                
+                <div class="text-center fade-in">
+                    <div class="w-16 h-16 mx-auto mb-2 flex items-center justify-center bg-white rounded-lg shadow">
+                        <i class="ri-star-fill text-2xl text-primary"></i>
+                    </div>
+                    <p class="text-sm font-medium text-gray-700">Excellence Award</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Focus Section -->
+    <section id="industries" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Industries We Serve</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Specialized solutions across diverse sectors</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-lg p-6 hover:shadow-lg transition-shadow fade-in">
+                    <div class="h-40 bg-cover bg-center rounded-lg mb-4" style="background-image: url('https://readdy.ai/api/search-image?query=Automotive%20manufacturing%20and%20logistics%2C%20car%20assembly%20lines%2C%20vehicle%20transportation%2C%20automotive%20parts%20supply%20chain%2C%20modern%20car%20factory%20with%20robotic%20systems%2C%20blue%20corporate%20branding%20in%20automotive%20industry&width=400&height=250&seq=industry1&orientation=landscape')"></div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Automotive</h3>
+                    <p class="text-gray-600">Complete supply chain solutions for automotive manufacturers and suppliers</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6 hover:shadow-lg transition-shadow fade-in">
+                    <div class="h-40 bg-cover bg-center rounded-lg mb-4" style="background-image: url('https://readdy.ai/api/search-image?query=Retail%20logistics%20and%20e-commerce%20fulfillment%2C%20warehouse%20operations%20for%20consumer%20goods%2C%20package%20sorting%20and%20distribution%2C%20modern%20retail%20supply%20chain%2C%20shopping%20and%20delivery%20services%20with%20blue%20branding&width=400&height=250&seq=industry2&orientation=landscape')"></div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Retail & E-commerce</h3>
+                    <p class="text-gray-600">Fast and flexible fulfillment solutions for retail and online businesses</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6 hover:shadow-lg transition-shadow fade-in">
+                    <div class="h-40 bg-cover bg-center rounded-lg mb-4" style="background-image: url('https://readdy.ai/api/search-image?query=Healthcare%20and%20pharmaceutical%20logistics%2C%20medical%20supplies%20transportation%2C%20temperature-controlled%20storage%2C%20pharmaceutical%20manufacturing%2C%20clean%20room%20environments%2C%20healthcare%20supply%20chain%20with%20blue%20corporate%20elements&width=400&height=250&seq=industry3&orientation=landscape')"></div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Healthcare & Pharma</h3>
+                    <p class="text-gray-600">Specialized handling for medical supplies and pharmaceutical products</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6 hover:shadow-lg transition-shadow fade-in">
+                    <div class="h-40 bg-cover bg-center rounded-lg mb-4" style="background-image: url('https://readdy.ai/api/search-image?query=Food%20and%20beverage%20logistics%2C%20cold%20chain%20transportation%2C%20food%20processing%20facilities%2C%20quality%20control%20in%20food%20industry%2C%20fresh%20produce%20distribution%2C%20food%20safety%20standards%20with%20blue%20branding&width=400&height=250&seq=industry4&orientation=landscape')"></div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Food & Beverage</h3>
+                    <p class="text-gray-600">Temperature-controlled logistics ensuring freshness and quality</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6 hover:shadow-lg transition-shadow fade-in">
+                    <div class="h-40 bg-cover bg-center rounded-lg mb-4" style="background-image: url('https://readdy.ai/api/search-image?query=Technology%20and%20electronics%20manufacturing%2C%20high-tech%20production%20facilities%2C%20computer%20and%20smartphone%20assembly%2C%20precision%20electronics%20handling%2C%20clean%20manufacturing%20environments%20with%20blue%20corporate%20theme&width=400&height=250&seq=industry5&orientation=landscape')"></div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Technology</h3>
+                    <p class="text-gray-600">Precision handling for sensitive electronic components and devices</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6 hover:shadow-lg transition-shadow fade-in">
+                    <div class="h-40 bg-cover bg-center rounded-lg mb-4" style="background-image: url('https://readdy.ai/api/search-image?query=Construction%20and%20building%20materials%20logistics%2C%20heavy%20machinery%20transportation%2C%20construction%20site%20supply%20chain%2C%20building%20materials%20warehouse%2C%20industrial%20construction%20with%20blue%20corporate%20branding%20elements&width=400&height=250&seq=industry6&orientation=landscape')"></div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Construction</h3>
+                    <p class="text-gray-600">Heavy-duty logistics for construction materials and equipment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Highlight Section -->
+    <section class="py-20 bg-primary relative">
+        <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://readdy.ai/api/search-image?query=Professional%20logistics%20team%20working%20together%2C%20diverse%20workforce%20in%20modern%20facility%2C%20successful%20business%20partnership%2C%20handshakes%20and%20collaboration%2C%20corporate%20success%20with%20blue%20branding%2C%20teamwork%20and%20achievement&width=1920&height=600&seq=cta1&orientation=landscape')"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Optimize Your Supply Chain?</h2>
+                <p class="text-xl text-white mb-8 max-w-2xl mx-auto">Join hundreds of companies who trust Pfenning Logistics for their critical operations</p>
+                <button class="bg-white hover:bg-gray-100 text-primary px-8 py-4 !rounded-button text-lg font-semibold transition-colors whitespace-nowrap">
+                    Get Started Today
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & PR Section -->
+    <section id="news" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Latest News & Updates</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Stay informed about our latest developments and industry insights</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow fade-in">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Sustainable%20logistics%20and%20green%20transportation%2C%20electric%20delivery%20trucks%2C%20solar-powered%20warehouse%2C%20environmental%20sustainability%20in%20logistics%2C%20eco-friendly%20supply%20chain%2C%20green%20technology%20with%20blue%20branding&width=400&height=300&seq=news1&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 mb-2">December 15, 2024</div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Pfenning Logistics Launches Green Initiative</h3>
+                        <p class="text-gray-600 mb-4">Our commitment to sustainable logistics through electric fleet expansion and carbon-neutral operations...</p>
+                        <button class="text-primary hover:text-secondary font-medium whitespace-nowrap">Read More →</button>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow fade-in">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Digital%20transformation%20in%20logistics%2C%20AI%20and%20automation%20technology%2C%20smart%20warehouse%20systems%2C%20digital%20tracking%20and%20analytics%2C%20modern%20logistics%20technology%20with%20blue%20corporate%20branding&width=400&height=300&seq=news2&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 mb-2">December 10, 2024</div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Digital Transformation Success Story</h3>
+                        <p class="text-gray-600 mb-4">How our AI-powered logistics platform improved efficiency by 40% for major automotive client...</p>
+                        <button class="text-primary hover:text-secondary font-medium whitespace-nowrap">Read More →</button>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow fade-in">
+                    <div class="h-48 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=Business%20expansion%20and%20growth%2C%20new%20logistics%20facility%20opening%2C%20ribbon%20cutting%20ceremony%2C%20corporate%20milestone%20celebration%2C%20modern%20warehouse%20expansion%20with%20blue%20corporate%20branding&width=400&height=300&seq=news3&orientation=landscape')"></div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 mb-2">December 5, 2024</div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">New Distribution Center Opens</h3>
+                        <p class="text-gray-600 mb-4">Expanding our European network with a state-of-the-art 50,000 sqm facility in Frankfurt...</p>
+                        <button class="text-primary hover:text-secondary font-medium whitespace-nowrap">Read More →</button>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="text-center mt-12 fade-in">
+                <button class="bg-primary hover:bg-secondary text-white px-6 py-3 !rounded-button font-medium transition-colors whitespace-nowrap">
+                    View All News
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Get in Touch</h2>
+                    <p class="text-lg text-gray-600 mb-8">Ready to optimize your logistics? Contact our experts today for a customized solution.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mr-4">
+                                <i class="ri-map-pin-line text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Headquarters</h4>
+                                <p class="text-gray-600">Logistics Park 1, 60549 Frankfurt, Germany</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mr-4">
+                                <i class="ri-phone-line text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Phone</h4>
+                                <p class="text-gray-600">+49 69 123 456 789</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-lg mr-4">
+                                <i class="ri-mail-line text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Email</h4>
+                                <p class="text-gray-600">info@pfenning-logistics.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 h-64 bg-cover bg-center rounded-lg" style="background-image: url('https://readdy.ai/api/search-image?query=Modern%20corporate%20headquarters%20building%2C%20professional%20office%20complex%2C%20glass%20and%20steel%20architecture%2C%20business%20district%20location%2C%20corporate%20campus%20with%20blue%20branding%20elements%2C%20impressive%20company%20facility&width=600&height=400&seq=contact1&orientation=landscape')"></div>
+                </div>
+                
+                <div class="fade-in">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="john.doe@company.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Company</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="Your Company">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Service Interest</label>
+                            <div class="relative">
+                                <button type="button" id="service-dropdown" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm text-left flex items-center justify-between">
+                                    <span>Select a service</span>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </button>
+                                <div id="service-options" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg mt-1 shadow-lg hidden z-10">
+                                    <div class="py-1">
+                                        <button type="button" class="w-full px-4 py-2 text-left hover:bg-gray-50 text-sm">Logistics</button>
+                                        <button type="button" class="w-full px-4 py-2 text-left hover:bg-gray-50 text-sm">Mobility</button>
+                                        <button type="button" class="w-full px-4 py-2 text-left hover:bg-gray-50 text-sm">Manufacturing</button>
+                                        <button type="button" class="w-full px-4 py-2 text-left hover:bg-gray-50 text-sm">Personnel Leasing</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm" placeholder="Tell us about your logistics needs..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary hover:bg-secondary text-white py-3 !rounded-button font-semibold transition-colors whitespace-nowrap">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="font-['Pacifico'] text-2xl mb-4">Pfenning Logistics</div>
+                    <p class="text-blue-100 mb-6">Part of Your Process - Delivering excellence through innovative logistics solutions.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 flex items-center justify-center bg-white bg-opacity-20 rounded-lg hover:bg-opacity-30 transition-colors">
+                            <i class="ri-linkedin-fill text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center bg-white bg-opacity-20 rounded-lg hover:bg-opacity-30 transition-colors">
+                            <i class="ri-twitter-fill text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 flex items-center justify-center bg-white bg-opacity-20 rounded-lg hover:bg-opacity-30 transition-colors">
+                            <i class="ri-facebook-fill text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-blue-100">
+                        <li><a href="#" class="hover:text-white transition-colors">Logistics Solutions</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Mobility Services</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Manufacturing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Personnel Leasing</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-blue-100">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">News & Press</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-blue-100 mb-4">Stay updated with our latest news and insights.</p>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="Enter your email" class="flex-1 px-3 py-2 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-blue-200 text-sm">
+                        <button class="bg-white text-primary px-4 py-2 !rounded-button font-medium hover:bg-gray-100 transition-colors whitespace-nowrap text-sm">
+                            Subscribe
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white border-opacity-20 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-blue-100 text-sm">© 2025 Pfenning Logistics. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-blue-100 hover:text-white text-sm transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-blue-100 hover:text-white text-sm transition-colors">Terms of Service</a>
+                    <a href="#" class="text-blue-100 hover:text-white text-sm transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script id="mobile-menu-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.add('open');
+            });
+
+            mobileMenuClose.addEventListener('click', function() {
+                mobileMenu.classList.remove('open');
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                    mobileMenu.classList.remove('open');
+                }
+            });
+        });
+    </script>
+
+    <script id="scroll-animations-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+    <script id="counter-animation-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.counter');
+            
+            const animateCounter = (counter) => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            };
+
+            const counterObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+        });
+    </script>
+
+    <script id="dropdown-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdown = document.getElementById('service-dropdown');
+            const options = document.getElementById('service-options');
+            const optionButtons = options.querySelectorAll('button');
+
+            dropdown.addEventListener('click', function() {
+                options.classList.toggle('hidden');
+            });
+
+            optionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    dropdown.querySelector('span').textContent = this.textContent;
+                    options.classList.add('hidden');
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!dropdown.contains(e.target) && !options.contains(e.target)) {
+                    options.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+<script>
+    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+    posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+        api_host: 'https://us.i.posthog.com',
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        capture_performance: {
+            web_vitals: false,
+        },
+        rageclick: false,
+    })
+    
+</script>
+
+</body>
+</html>
